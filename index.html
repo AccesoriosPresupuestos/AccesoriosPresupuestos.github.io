@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo y sistema de pedidos de accesorios.">
+  <title>Accesorios | Catálogo y pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <h1>ACCESORIOS</h1>
+        <p>Catálogo de productos</p>
+      </div>
+    </div>
+    <a class="pdf-link" href="catalogo.pdf" target="_blank" rel="noopener">Ver catálogo PDF ↗</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">LISTA DE PRODUCTOS</p>
+      <h2>Catálogo y nota de pedido</h2>
+      <p>Buscá accesorios por código, descripción o marca y armá tu pedido.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="catalogo">Catálogo</button>
+      <button class="tab" data-tab="pedido">Nota de pedido <span id="order-count" class="count">0</span></button>
+    </nav>
+
+    <section id="catalogo" class="panel active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRODUCTOS</p>
+          <h3>Listado de accesorios</h3>
+        </div>
+        <span id="results-count" class="muted"></span>
+      </div>
+
+      <div class="filters">
+        <label class="search-box">
+          <span>Buscar</span>
+          <input id="search" type="search" placeholder="Código, descripción o marca...">
+        </label>
+        <label>
+          <span>Categoría</span>
+          <select id="category-filter"><option value="">Todas las categorías</option></select>
+        </label>
+        <label>
+          <span>Marca</span>
+          <select id="brand-filter"><option value="">Todas las marcas</option></select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Marca</th>
+              <th class="price-col">Precio</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Catálogo completo: 949 productos extraídos de la lista PDF del 23/10/2026. Podés modificar los precios en la nota de pedido.</p>
+    </section>
+
+    <section id="pedido" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRESUPUESTO</p>
+          <h3>Nota de pedido</h3>
+        </div>
+        <button id="clear-order" class="button button-quiet" type="button">Vaciar pedido</button>
+      </div>
+
+      <div class="customer-fields">
+        <label>Cliente
+          <input id="customer" type="text" placeholder="Nombre del cliente">
+        </label>
+        <label>Fecha
+          <input id="order-date" type="date">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Marca</th>
+              <th>Precio unitario ($)</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="order-body">
+            <tr><td colspan="6" class="empty">Todavía no agregaste productos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="order-bottom">
+        <label class="observations">Observaciones
+          <textarea id="observations" rows="3" placeholder="Aclaraciones del pedido..."></textarea>
+        </label>
+        <aside class="total-card">
+          <span>Total del pedido</span>
+          <strong id="order-total">$ 0,00</strong>
+          <button id="print-order" class="button button-primary" type="button">Imprimir pedido</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Catálogo de accesorios</span>
+    <span>Precios sujetos a actualización</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

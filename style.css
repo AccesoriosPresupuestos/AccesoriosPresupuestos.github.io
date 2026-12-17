@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --navy: #123f86;
+  --navy-dark: #0b2e65;
+  --blue-soft: #edf3fb;
+  --ink: #202938;
+  --muted: #718096;
+  --line: #dfe5ed;
+  --surface: #ffffff;
+  --page: #f4f6f9;
+  --green: #1d7a55;
+  --shadow: 0 12px 32px rgba(28, 45, 70, .07);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+button, input, select, textarea { font: inherit; }
+.topbar {
+  min-height: 82px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px max(5vw, calc((100vw - 1180px) / 2));
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--navy); color: #fff;
+  font: 800 21px Manrope, sans-serif;
+}
+.brand h1 { margin: 0; font: 800 16px Manrope, sans-serif; letter-spacing: .08em; }
+.brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.pdf-link { color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
+.pdf-link:hover { text-decoration: underline; }
+.container { width: min(1180px, 92%); margin: 42px auto 70px; }
+.intro { margin-bottom: 28px; }
+.eyebrow { color: var(--navy); font-size: 10px; font-weight: 800; letter-spacing: .15em; margin: 0 0 8px; }
+.intro h2 { font: 800 clamp(25px, 4vw, 36px) Manrope, sans-serif; margin: 0 0 8px; letter-spacing: -.04em; }
+.intro > p:last-child { color: var(--muted); margin: 0; font-size: 14px; }
+.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.tab {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 13px 18px; font-weight: 700; border-bottom: 3px solid transparent;
+}
+.tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+.count { display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 20px; background: var(--blue-soft); color: var(--navy); font-size: 11px; margin-left: 5px; }
+.panel { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 28px); box-shadow: var(--shadow); }
+.panel.active { display: block; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-heading h3 { font: 800 21px Manrope, sans-serif; margin: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+label { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #526174; font-weight: 700; }
+input, select, textarea {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; padding: 11px 12px; color: var(--ink); outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: #6d94c9; box-shadow: 0 0 0 3px rgba(18,63,134,.09); }
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 12px 13px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:nth-child(even) { background: #f8fafd; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; color: var(--navy-dark); white-space: nowrap; }
+.price-col { text-align: right; }
+.product-price { text-align: right; white-space: nowrap; font-weight: 700; }
+.add-button, .remove-button { border: 0; cursor: pointer; border-radius: 7px; font-weight: 700; }
+.add-button { background: var(--blue-soft); color: var(--navy); padding: 7px 10px; white-space: nowrap; }
+.add-button:hover { background: #dce8f8; }
+.remove-button { color: #a33a3a; background: #fff0f0; padding: 7px 10px; }
+.footnote { color: var(--muted); font-size: 11px; margin: 13px 0 0; }
+.customer-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 18px; }
+.order-table { min-width: 850px; }
+.order-table input { padding: 8px; min-width: 90px; }
+.order-table .qty-input { width: 75px; min-width: 75px; }
+.order-table .price-input { width: 125px; }
+.subtotal { font-weight: 700; white-space: nowrap; }
+.empty { color: var(--muted); text-align: center; padding: 30px; }
+.order-bottom { display: grid; grid-template-columns: 1fr 280px; gap: 24px; margin-top: 20px; align-items: start; }
+.observations textarea { resize: vertical; }
+.total-card { background: #f3f6fb; border: 1px solid #e1e9f4; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.total-card span { color: var(--muted); font-size: 12px; font-weight: 700; }
+.total-card strong { font: 800 26px Manrope, sans-serif; color: var(--navy-dark); }
+.button { border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 12px; }
+.button-primary { background: var(--navy); color: #fff; }
+.button-primary:hover { background: var(--navy-dark); }
+.button-quiet { background: #f0f3f7; color: #59677a; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding: 20px 5%; display: flex; justify-content: space-between; font-size: 11px; }
+
+@media (max-width: 700px) {
+  .topbar { padding: 14px 4%; }
+  .brand h1 { font-size: 13px; }
+  .pdf-link { font-size: 11px; }
+  .container { margin-top: 28px; }
+  .filters { grid-template-columns: 1fr; }
+  .customer-fields, .order-bottom { grid-template-columns: 1fr; }
+  .section-heading { align-items: flex-start; }
+  footer { gap: 10px; flex-direction: column; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, .intro, .tabs, #catalogo, footer, #clear-order, .observations, #print-order { display: none !important; }
+  .container { width: 100%; margin: 0; }
+  #pedido.panel { display: block !important; border: 0; box-shadow: none; padding: 0; }
+  .order-table { min-width: 0; }
+  .order-table th { background: #e8edf4 !important; color: #111 !important; }
+  .order-table input { border: 0; padding: 0; }
+  .total-card { margin-left: auto; width: 250px; }
+}
